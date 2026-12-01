@@ -52,5 +52,44 @@ void main() {
 
       expect(movie.formattedPrice, '£9.50');
     });
+    test('fromJson creates a Movie and toJson returns the same map', () {
+      final Map<String, dynamic> json = <String, dynamic>{
+        'id': 'test3',
+        'title': 'Test 3',
+        'synopsis': 'Test3',
+        'ageRating': 'Age3',
+        'screeningTime': 'Time3',
+        'price': 8.5,
+        'posterPath': 'path3',
+      };
+
+      final Movie movie = Movie.fromJson(json);
+
+      expect(movie.id, 'test3');
+      expect(movie.title, 'Test 3');
+      expect(movie.synopsis, 'Test3');
+      expect(movie.ageRating, 'Age3');
+      expect(movie.screeningTime, 'Time3');
+      expect(movie.price, 8.5);
+      expect(movie.posterPath, 'path3');
+      expect(movie.toJson(), json);
+    });
+
+    test('fromJson converts a whole-number price to a double', () {
+      final Map<String, dynamic> json = <String, dynamic>{
+        'id': 'whole price',
+        'title': 'Whole Price',
+        'synopsis': 'test4',
+        'ageRating': 'test4',
+        'screeningTime': 'test 4',
+        'price': 8,
+        'posterPath': 'test4',
+      };
+
+      final Movie movie = Movie.fromJson(json);
+
+      expect(movie.price, 8.0);
+      expect(movie.price, isA<double>());
+    });
   });
 }
